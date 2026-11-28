@@ -1,3 +1,11 @@
 #include "billi/manager/manager.hpp"
-#include <cassert>
-int main(){billi::navigation::Manager m;assert(m.id()==billi::protocol::ManagerId::Navigation);m.tick(42);assert(m.last_tick_ms()==42);billi::protocol::Message a{},b{};a.header.destination=m.id();assert(m.handle(a,b)==billi::protocol::Status::Unsupported);}
+int main() {
+  billi::navigation::Manager manager;
+  if (manager.id()!=billi::protocol::ManagerId::Navigation) return 1;
+  manager.tick(42);
+  if (manager.last_tick_ms()!=42) return 2;
+  billi::protocol::Message request{},response{};
+  request.header.destination=manager.id();
+  if (manager.handle(request,response)!=billi::protocol::Status::Unsupported) return 3;
+  return 0;
+}
